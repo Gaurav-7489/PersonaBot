@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import List, Dict, Any
 from app.services.ai_service import AIService
-from app.dependencies import get_krutrim_client, get_groq_client
+from app.dependencies import get_groq_client
 
 router = APIRouter()
 
@@ -19,11 +19,10 @@ class ChatResponse(BaseModel):
 @router.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(
     request: ChatRequest,
-    krutrim=Depends(get_krutrim_client),
     groq=Depends(get_groq_client)
 ):
     try:
-        ai_service = AIService(krutrim, groq)
+        ai_service = AIService(groq)
         response, new_data, analysis = await ai_service.process_message(
             request.message,
             request.history,
