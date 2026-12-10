@@ -1,3 +1,4 @@
+from app.config import settings
 import re
 import json
 import logging
@@ -9,8 +10,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 class AIService:
-    def __init__(self, krutrim_client, groq_client):
-        self.krutrim = krutrim_client
+    def __init__(self, groq_client):
         self.groq = groq_client
         self.executor = ThreadPoolExecutor(max_workers=4)
         self.initial_personas = [
@@ -87,7 +87,7 @@ class AIService:
             
             # Call Groq API
             response = self.groq.chat.completions.create(
-                model="deepseek-r1-distill-llama-70b",
+                model=settings.groq_model,
                 messages=[
                     {
                         "role": "system",
@@ -140,7 +140,7 @@ class AIService:
             
             # Call Groq API for extraction
             response = self.groq.chat.completions.create(
-                model="deepseek-r1-distill-llama-70b",
+                model=settings.groq_model,
                 messages=[
                     {
                         "role": "system",
@@ -167,7 +167,7 @@ class AIService:
 
     def _generate_analysis(self, data: Dict[str, Any]) -> Dict[str, str]:
         """
-        Generate comprehensive mental health analysis using Krutrim's model
+        Generate comprehensive mental health analysis using Groq's model
         """
         try:
             # Prepare analysis prompt
@@ -182,9 +182,9 @@ class AIService:
                 "Use clear, professional language suitable for a counselor."
             )
             
-            # Call Krutrim API
-            response = self.krutrim.chat.completions.create(
-                model="DeepSeek-R1",
+            # Call Groq API
+            response = self.groq.chat.completions.create(
+                model=settings.groq_model,
                 messages=[
                     {
                         "role": "system",
