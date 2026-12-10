@@ -170,7 +170,7 @@ export default function CounselorPage() {
                         </div>
                         <h3 className="text-lg font-medium text-gray-200 mb-2">Welcome to your session</h3>
                         <p className="text-sm text-gray-400">
-                          Share how you're feeling today, and I'll be here to listen and provide support.
+                          Share how you&apos;re feeling today, and I&apos;ll be here to listen and provide support.
                         </p>
                       </div>
                     </div>
