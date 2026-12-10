@@ -1,12 +1,10 @@
-from pydantic_settings import BaseSettings
+import os
+from dotenv import load_dotenv
 
-class Settings(BaseSettings):
-    krutrim_api_key: str
-    groq_api_key: str
-    krutrim_model: str = "DeepSeek-R1"
-    groq_model: str = "deepseek-r1-distill-llama-70b"
-    
-    class Config:
-        env_file = ".env"
+load_dotenv()
+
+class Settings:
+    groq_api_key = os.getenv("GROQ_API_KEY")
+    groq_model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 settings = Settings()
